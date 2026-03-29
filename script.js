@@ -1,56 +1,69 @@
 //1. definir variables (nombre, edad, nivel y tiempo)
-let nombre = prompt("Nombre:");
-let edad = Number(prompt("Edad:"));
-let nivel = prompt("Nivel (principiante/intermedio/avanzado):");
-let tiempo = Number(prompt("Timepo disponible (minutos):"));
+let personName = prompt("Enter your name:");
+let personAge = Number(prompt("Enter your age:"));
+let workoutLevel = prompt("Enter your level (beginner/intermediate/advanced):");
+let workoutTime = Number(prompt("Enter your workout time (in minutes):"));
 
 //2. validaciones 
-if (nombre === "" || nivel === "" || isNaN(edad) || isNaN(tiempo)){
-    console.log("datos invalidos")
+if (!personName || personName === ""){
+    console.log("Please enter a valid name")
 }
 
-// 3. filtrar
-else if(edad < 14){
-    console.log("debes ser mayor de 14 años para entrenar")
+else if (!workoutLevel || workoutLevel === "" ){
+    console.log("Please enter a valid workout level")
+}
+
+else if (isNaN(workoutTime) || workoutTime <= 0){
+    console.log("Please enter a valid workout time in minutes")
+}
+
+else if (isNaN(personAge) || personAge <= 0){
+    console.log("Please enter a valid age")
+}
+else{
+    if(personAge < 15){
+    console.log("you have to be older than 15 years old to workout")
 }
 
 // en caso de que lo anterior sea false mostramos el resultado
 // TIPO DE RUTINA
-else{
+ 
     let tipoDeRutina = "";
 
-    if(nivel === "principiante"){
-        tipoDeRutina = "Rutina full body ligera";
+    if(workoutLevel === "beginner"){
+        tipoDeRutina = "ligth full body routine";
     }
 
-    else if(nivel === "intermedio"){
-        tipoDeRutina = "Rutina dividia en tren superior/inferior";
+    else if(workoutLevel === "intermediate"){
+        tipoDeRutina = "moderate routine by muscle groups";
     }
 
-    else if(nivel === "avanzado"){
-        tipoDeRutina = "Rutina intensa por grupos musculares";
+    else if(workoutLevel === "advanced"){
+        tipoDeRutina = "intense routine by muscle groups";
     }
 
     else{
-        tipoDeRutina = "Nivel no reconocido";
+        tipoDeRutina = "invalid workout level";
     }
 
 
 //AJUSTE POR TIEMPO
-if(tiempo < 30){
-    tipoDeRutina += "(version corta)";
+if(workoutTime < 30){
+    tipoDeRutina += "(quick session)";
 }
 
-else if(tiempo >= 30 && tiempo <= 60) {
-    tipoDeRutina += "(duracion estandar)";
+else if(workoutTime >= 30 && workoutTime <= 60) {
+    tipoDeRutina += "(standard session)";
 
 }
 
 else{
-    tipoDeRutina += "(entrenamiento completo)"
+    tipoDeRutina += "(complete session)";
 }
 
-console.log("Hola:" + nombre)
-console.log("Recomendacion del dia:" + tipoDeRutina)
+console.log("----------- WORKOUT PLAN -----------");
+console.log(`${personName}, your recommended routine is: ${tipoDeRutina}`);
 
 }
+
+
